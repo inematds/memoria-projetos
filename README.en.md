@@ -42,6 +42,35 @@ Install and check these first (`instalar.sh` only checks; it does not install an
    ```
    Without systemd, use `--sem-systemd` and run the commands manually (or through cron).
 
+## How much it costs
+
+The kit and the guide are free. Project search runs on your computer, without using AI. Memory needs a Claude subscription, which you should already have: it uses your plan's limit, with no API key. Check the subscription price on the official website.
+
+- **🧠 AI:** The Claude from your subscription extracts the facts from your notes and writes the memory answers. Each note sent and each question uses your plan's limit.
+- **⚙️ Software, no AI:** Project search, vectors in Ollama, the memory database, snippet-only search, and the weekly report run on your computer, without using your plan.
+- **🔌 External service:** GitHub, optional: lists your repositories and reads the READMEs with your login. The kit does not use any pay-per-use service for this part.
+
+## What’s in the kit
+
+This kit helps you and your AI agent find any project by what it does and check what has already been decided, without searching folder by folder. Here’s what you get:
+
+**The main pieces**
+
+- **[Project search](indice/projeto)**: searches by keyword and by meaning and shows each project's name, description, folder, repository, and date.
+- **[Index generator](indice/indice.py)**: reads your folders and GitHub accounts and builds a list with one line per project, without touching them.
+- **[Memory question](memoria/memoria)**: answers questions based on your notes, or shows only the excerpts, and saves your rating of the answer.
+- **[Memory load](memoria/carga.py)**: sends only new or changed notes to memory, with a limit per run, and has a mode that only simulates.
+- **[Weekly report](memoria/semana.py)**: shows how many questions were asked, by whom, the time taken, the ratings, the text sent, and RAM usage.
+
+**What comes with it**
+
+- **[Installer](instalar.sh)**: checks the requirements, creates the shortcuts, and schedules the routines; it has a mode that only shows what it would do.
+- **[Search settings template](indice/config.exemplo.json)**: sets your projects folder, your GitHub accounts, and what the search should skip.
+- **[Synonym list](indice/sinonimos.exemplo.json)**: links similar words in the search, such as "yt" and "youtube"; you add your own.
+- **[Memory sources template](memoria/fontes.exemplo.json)**: specifies which lists, tables, and note folders go into memory; you swap in your own paths.
+- **[Quality test](memoria/avalia.py)**: compares regular keyword search with memory and shows hits, time, and text size.
+- **[Sample questions](memoria/perguntas.exemplo.jsonl)**: provides six questions with what the right answer must include, as a template for writing your own.
+
 ## Installation
 
 ```bash

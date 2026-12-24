@@ -143,6 +143,35 @@ Si Ollama no está disponible, `projeto` usa solo la búsqueda por palabra y avi
 
 `avalia.py` usa `perguntas.jsonl` (copia `perguntas.exemplo.jsonl` y escribe preguntas reales tuyas), una por línea: `{"pergunta": "...", "palavra_grep": "palavra que você usaria no grep", "gabarito": ["regex que a resposta certa precisa ter"]}`.
 
+## Cuánto cuesta
+
+El kit y la guía son gratuitos. La búsqueda de proyectos se ejecuta en tu computadora, sin gastar IA. La memoria necesita una suscripción de Claude, que ya debes tener: gasta el límite del plan, sin clave de API. Consulta el precio de la suscripción en el sitio oficial.
+
+- **🧠 IA:** El Claude de tu suscripción extrae los datos de las anotaciones y escribe las respuestas de la memoria. Cada anotación enviada y cada pregunta gastan el límite del plan.
+- **⚙️ Programa, sin IA:** La búsqueda de proyectos, los vectores en Ollama, la base de datos de la memoria, la búsqueda solo de fragmentos y el informe de la semana se ejecutan en tu computadora, sin gastar el plan.
+- **🔌 Servicio externo:** GitHub, opcional: lista tus repositorios y lee los README con tu sesión iniciada. El kit no usa ningún servicio de pago por uso en esta parte.
+
+## Qué incluye el kit
+
+Este kit te ayuda a que tú y tu agente de IA encuentren cualquier proyecto según lo que hace y consulten lo que ya se decidió, sin buscar carpeta por carpeta. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Búsqueda de proyectos](indice/projeto)**: busca por palabra y por significado y muestra nombre, descripción, carpeta, repositorio y fecha de cada proyecto.
+- **[Generador del índice](indice/indice.py)**: lee tus carpetas y cuentas de GitHub y arma una lista con una línea por proyecto, sin tocarlos.
+- **[Pregunta a la memoria](memoria/memoria)**: responde preguntas con base en tus anotaciones, o muestra solo los fragmentos, y guarda tu calificación de la respuesta.
+- **[Carga de la memoria](memoria/carga.py)**: envía a la memoria solo las anotaciones nuevas o modificadas, con un límite por vez, y tiene un modo que solo simula.
+- **[Informe de la semana](memoria/semana.py)**: muestra cuántas preguntas se hicieron, quién las hizo, el tiempo, las calificaciones, el texto enviado y el uso de memoria RAM.
+
+**Lo que viene incluido**
+
+- **[Instalador](instalar.sh)**: verifica los requisitos, crea los accesos directos y programa las rutinas; tiene un modo que solo muestra lo que haría.
+- **[Plantilla de ajustes de la búsqueda](indice/config.exemplo.json)**: define la carpeta de tus proyectos, las cuentas de GitHub y lo que la búsqueda debe omitir.
+- **[Lista de sinónimos](indice/sinonimos.exemplo.json)**: conecta palabras parecidas en la búsqueda, como "yt" y "youtube"; tú agregas las tuyas.
+- **[Plantilla de fuentes de la memoria](memoria/fontes.exemplo.json)**: indica qué listas, tablas y carpetas de anotaciones entran en la memoria; tú cambias las rutas.
+- **[Prueba de calidad](memoria/avalia.py)**: compara la búsqueda común por palabra con la memoria y muestra aciertos, tiempo y tamaño del texto.
+- **[Preguntas de ejemplo](memoria/perguntas.exemplo.jsonl)**: trae seis preguntas con lo que debe tener la respuesta correcta, como modelo para que escribas las tuyas.
+
 ## El proceso, de principio a fin
 
 🧠 sesión (tú, con o sin el agente) · ⚙️ script/temporizador · 🤖 agente

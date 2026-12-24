@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -140,7 +140,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In brief</span>
+  <span class="kicker chip">What this kit is for</span>
   <p>memoria-projetos is a kit for people with many projects who work with AI agents such as Claude Code and Codex. It solves two problems: the agent does not know where each project is and forgets what has already been decided. The <code>projeto</code> command searches by what the project does, in your folders and on GitHub. The <code>memoria</code> command answers questions such as "can we do X?" by reading your lessons and notes. To use it, you need a Linux computer, Python, Ollama, and a Claude subscription for memory. Note: the index stays entirely on your machine, but memory sends the text of your notes to Claude to extract facts.</p>
 </div></section><section id="video" data-gv-secao><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Videos</p><h2>See the project on video</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -176,6 +176,58 @@
     <span><code>memoria "question"</code></span><span class="arr">→</span>
     <span>Weekly report</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">How much it costs</span>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The kit and the guide are free. Project search runs on your computer, without using AI. Memory needs a Claude subscription, which you should already have: it uses your plan's limit, with no API key. Check the subscription price on the official website.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>The Claude from your subscription extracts the facts from your notes and writes the memory answers. Each note sent and each question uses your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>Project search, vectors in Ollama, the memory database, snippet-only search, and the weekly report run on your computer, without using your plan.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>GitHub, optional: lists your repositories and reads the READMEs with your login. The kit does not use any pay-per-use service for this part.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Build and update the project index</td><td data-l="Who does it">⚙️ program and local Ollama</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model"><code>ollama_modelo</code></td></tr>
+<tr><td data-l="Step">Include GitHub repositories (optional)</td><td data-l="Who does it">🔌 GitHub</td><td data-l="What it uses">free</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Search for a project by what it does</td><td data-l="Who does it">⚙️ program and local Ollama</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model"><code>ollama_modelo</code></td></tr>
+<tr><td data-l="Step">Save notes to memory</td><td data-l="Who does it">🧠 Claude from your subscription</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+<tr><td data-l="Step">Ask memory a question and get a ready-made answer</td><td data-l="Who does it">🧠 Claude from your subscription</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+<tr><td data-l="Step">Search for snippets only, with the -r option</td><td data-l="Who does it">⚙️ program and local Ollama</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model"><code>HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL</code></td></tr>
+<tr><td data-l="Step">Generate the weekly report</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Test the quality of the answers (optional)</td><td data-l="Who does it">🧠 Claude from your subscription</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+</table></div>
+<p class="cu-n">The memory model is set in <code>memoria/.env</code> and the index model in <code>indice/config.json</code>; the first load is the one that uses the most, so preview it first with <code>--simular</code> and cap it with <code>--max</code>.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">What’s in the kit</span>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you and your AI agent find any project by what it does and check what has already been decided, without searching folder by folder. You get everything in the list below. The pieces live in a folder on your computer; memory uses up your Claude subscription quota.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Project search</strong><span>searches by keyword and by meaning and shows each project's name, description, folder, repository, and date.</span></div></li>
+<li><div><strong>Index generator</strong><span>reads your folders and GitHub accounts and builds a list with one line per project, without touching them.</span></div></li>
+<li><div><strong>Memory question</strong><span>answers questions based on your notes, or shows only the excerpts, and saves your rating of the answer.</span></div></li>
+<li><div><strong>Memory load</strong><span>sends only new or changed notes to memory, with a limit per run, and has a mode that only simulates.</span></div></li>
+<li><div><strong>Weekly report</strong><span>shows how many questions were asked, by whom, the time taken, the ratings, the text sent, and RAM usage.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What comes with it</h3>
+<ul class="lista sim">
+<li><div><strong>Installer</strong><span>checks the requirements, creates the shortcuts, and schedules the routines; it has a mode that only shows what it would do.</span></div></li>
+<li><div><strong>Search settings template</strong><span>sets your projects folder, your GitHub accounts, and what the search should skip.</span></div></li>
+<li><div><strong>Synonym list</strong><span>links similar words in the search, such as "yt" and "youtube"; you add your own.</span></div></li>
+<li><div><strong>Memory sources template</strong><span>specifies which lists, tables, and note folders go into memory; you swap in your own paths.</span></div></li>
+<li><div><strong>Quality test</strong><span>compares regular keyword search with memory and shows hits, time, and text size.</span></div></li>
+<li><div><strong>Sample questions</strong><span>provides six questions with what the right answer must include, as a template for writing your own.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

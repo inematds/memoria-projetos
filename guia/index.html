@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -140,7 +140,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>O memoria-projetos é um kit para quem tem muitos projetos e trabalha com agentes de IA, como o Claude Code e o Codex. Ele resolve dois problemas: o agente não sabe onde está cada projeto e esquece o que já foi decidido. O comando <code>projeto</code> procura pelo que o projeto faz, nas suas pastas e no GitHub. O comando <code>memoria</code> responde perguntas como "pode fazer X?" lendo suas lições e anotações. Para usar, você precisa de um computador com Linux, Python, o Ollama e, para a memória, a assinatura do Claude. Atenção: o índice fica todo na sua máquina, mas a memória manda o texto das anotações ao Claude para extrair os fatos.</p>
 </div></section><section id="video" data-gv-secao><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Vídeos</p><h2>Veja o projeto em vídeo</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -176,6 +176,58 @@
     <span><code>memoria "pergunta"</code></span><span class="arr">→</span>
     <span>Relatório da semana</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O kit e o guia são gratuitos. A busca de projetos roda no seu computador, sem gastar IA. A memória precisa de uma assinatura do Claude, que você já deve ter: ela gasta o limite do plano, sem chave de API. Confira o preço da assinatura no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O Claude da sua assinatura extrai os fatos das anotações e escreve as respostas da memória. Cada anotação enviada e cada pergunta gastam o limite do plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Busca de projetos, vetores no Ollama, banco da memória, busca só de trechos e relatório da semana rodam no seu computador, sem gastar o plano.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>GitHub, opcional: lista seus repositórios e lê os READMEs com o seu login. O kit não usa serviço pago por uso nessa parte.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Montar e atualizar o índice de projetos</td><td data-l="Quem faz">⚙️ programa e Ollama local</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo"><code>ollama_modelo</code></td></tr>
+<tr><td data-l="Etapa">Incluir os repositórios do GitHub (opcional)</td><td data-l="Quem faz">🔌 GitHub</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Procurar um projeto pelo que ele faz</td><td data-l="Quem faz">⚙️ programa e Ollama local</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo"><code>ollama_modelo</code></td></tr>
+<tr><td data-l="Etapa">Gravar as anotações na memória</td><td data-l="Quem faz">🧠 Claude da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+<tr><td data-l="Etapa">Perguntar à memória e receber a resposta pronta</td><td data-l="Quem faz">🧠 Claude da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+<tr><td data-l="Etapa">Buscar só os trechos, com a opção -r</td><td data-l="Quem faz">⚙️ programa e Ollama local</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo"><code>HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL</code></td></tr>
+<tr><td data-l="Etapa">Gerar o relatório da semana</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Testar a qualidade das respostas (opcional)</td><td data-l="Quem faz">🧠 Claude da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>HINDSIGHT_API_LLM_MODEL</code></td></tr>
+</table></div>
+<p class="cu-n">O modelo da memória fica em <code>memoria/.env</code> e o do índice em <code>indice/config.json</code>; a primeira carga é a que mais gasta, então veja antes com <code>--simular</code> e limite com <code>--max</code>.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você e seu agente de IA acharem qualquer projeto pelo que ele faz e consultarem o que já foi decidido, sem procurar pasta por pasta. Para isso, você recebe tudo o que está na lista abaixo. As peças ficam numa pasta no seu computador; a memória gasta a cota da sua assinatura do Claude.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Busca de projetos</strong><span>procura por palavra e por sentido e mostra nome, descrição, pasta, repositório e data de cada projeto.</span></div></li>
+<li><div><strong>Gerador do índice</strong><span>lê suas pastas e contas do GitHub e monta uma lista com uma linha por projeto, sem mexer neles.</span></div></li>
+<li><div><strong>Pergunta à memória</strong><span>responde perguntas com base nas suas anotações, ou mostra só os trechos, e guarda sua nota sobre a resposta.</span></div></li>
+<li><div><strong>Carga da memória</strong><span>envia à memória só as anotações novas ou alteradas, com limite por vez, e tem um modo que só simula.</span></div></li>
+<li><div><strong>Relatório da semana</strong><span>mostra quantas perguntas foram feitas, por quem, o tempo, as notas, o texto enviado e o uso de memória RAM.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Instalador</strong><span>confere os requisitos, cria os atalhos e agenda as rotinas; tem um modo que só mostra o que faria.</span></div></li>
+<li><div><strong>Modelo de ajustes da busca</strong><span>define a pasta dos seus projetos, as contas do GitHub e o que a busca deve pular.</span></div></li>
+<li><div><strong>Lista de sinônimos</strong><span>liga palavras parecidas na busca, como "yt" e "youtube"; você acrescenta as suas.</span></div></li>
+<li><div><strong>Modelo de fontes da memória</strong><span>indica quais listas, tabelas e pastas de anotações entram na memória; você troca os caminhos.</span></div></li>
+<li><div><strong>Teste de qualidade</strong><span>compara a busca comum por palavra com a memória e mostra acertos, tempo e tamanho do texto.</span></div></li>
+<li><div><strong>Perguntas de exemplo</strong><span>traz seis perguntas com o que a resposta certa precisa ter, como modelo para você escrever as suas.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

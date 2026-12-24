@@ -143,6 +143,35 @@ Se o Ollama estiver fora, o `projeto` cai só na busca por palavra e avisa. Se o
 
 `avalia.py` usa `perguntas.jsonl` (copie de `perguntas.exemplo.jsonl` e escreva perguntas reais suas), uma por linha: `{"pergunta": "...", "palavra_grep": "palavra que você usaria no grep", "gabarito": ["regex que a resposta certa precisa ter"]}`.
 
+## Quanto custa
+
+O kit e o guia são gratuitos. A busca de projetos roda no seu computador, sem gastar IA. A memória precisa de uma assinatura do Claude, que você já deve ter: ela gasta o limite do plano, sem chave de API. Confira o preço da assinatura no site oficial.
+
+- **🧠 IA:** O Claude da sua assinatura extrai os fatos das anotações e escreve as respostas da memória. Cada anotação enviada e cada pergunta gastam o limite do plano.
+- **⚙️ Programa, sem IA:** Busca de projetos, vetores no Ollama, banco da memória, busca só de trechos e relatório da semana rodam no seu computador, sem gastar o plano.
+- **🔌 Serviço externo:** GitHub, opcional: lista seus repositórios e lê os READMEs com o seu login. O kit não usa serviço pago por uso nessa parte.
+
+## O que vem no kit
+
+Este kit serve para você e seu agente de IA acharem qualquer projeto pelo que ele faz e consultarem o que já foi decidido, sem procurar pasta por pasta. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Busca de projetos](indice/projeto)**: procura por palavra e por sentido e mostra nome, descrição, pasta, repositório e data de cada projeto.
+- **[Gerador do índice](indice/indice.py)**: lê suas pastas e contas do GitHub e monta uma lista com uma linha por projeto, sem mexer neles.
+- **[Pergunta à memória](memoria/memoria)**: responde perguntas com base nas suas anotações, ou mostra só os trechos, e guarda sua nota sobre a resposta.
+- **[Carga da memória](memoria/carga.py)**: envia à memória só as anotações novas ou alteradas, com limite por vez, e tem um modo que só simula.
+- **[Relatório da semana](memoria/semana.py)**: mostra quantas perguntas foram feitas, por quem, o tempo, as notas, o texto enviado e o uso de memória RAM.
+
+**O que vem junto**
+
+- **[Instalador](instalar.sh)**: confere os requisitos, cria os atalhos e agenda as rotinas; tem um modo que só mostra o que faria.
+- **[Modelo de ajustes da busca](indice/config.exemplo.json)**: define a pasta dos seus projetos, as contas do GitHub e o que a busca deve pular.
+- **[Lista de sinônimos](indice/sinonimos.exemplo.json)**: liga palavras parecidas na busca, como "yt" e "youtube"; você acrescenta as suas.
+- **[Modelo de fontes da memória](memoria/fontes.exemplo.json)**: indica quais listas, tabelas e pastas de anotações entram na memória; você troca os caminhos.
+- **[Teste de qualidade](memoria/avalia.py)**: compara a busca comum por palavra com a memória e mostra acertos, tempo e tamanho do texto.
+- **[Perguntas de exemplo](memoria/perguntas.exemplo.jsonl)**: traz seis perguntas com o que a resposta certa precisa ter, como modelo para você escrever as suas.
+
 ## O processo, do início ao fim
 
 🧠 sessão (você, com ou sem o agente) · ⚙️ script/timer · 🤖 agente
